@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jack's LEGO Inventory & BrickLink Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brick" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Toronto · CAD</p>
+            <h1>LEGO Inventory & BrickLink Tracker</h1>
+            <p class="subhead">Jack Grant-Walls · Canadian seller prices</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" id="btnExport" type="button">Export</button>
+          <button class="btn ghost" id="btnImport" type="button">Import</button>
+          <button class="btn primary" id="btnAdd" type="button">Add item</button>
+        </div>
+      </header>
+
+      <section class="summary" id="summary" aria-label="Collection summary"></section>
+
+      <nav class="tabs" aria-label="Main views">
+        <button class="tab active" data-view="owned" type="button">Owned</button>
+        <button class="tab" data-view="wishlist" type="button">Wishlist</button>
+      </nav>
+
+      <section class="toolbar">
+        <label class="search">
+          <span class="sr-only">Search</span>
+          <input id="search" type="search" placeholder="Search number, name, or theme  (/)" />
+        </label>
+        <div class="pills" id="typePills" role="group" aria-label="Item type filter">
+          <button class="pill active" data-type="all" type="button">All</button>
+          <button class="pill" data-type="set" type="button">Sets</button>
+          <button class="pill" data-type="minifig" type="button">Minifigures</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <label class="sort">
+          Sort
+          <select id="sort"></select>
+        </label>
+        <button class="btn ghost" id="btnRefreshAll" type="button" hidden>Refresh CA prices</button>
+      </section>
+
+      <p class="status-banner" id="statusBanner" hidden></p>
+      <main id="list" class="list" aria-live="polite"></main>
+    </div>
+
+    <dialog id="itemModal" class="modal">
+      <form method="dialog" id="itemForm">
+        <header class="modal-head">
+          <h2 id="modalTitle">Add item</h2>
+          <button class="icon-btn" value="cancel" type="submit" aria-label="Close">×</button>
+        </header>
+        <div class="modal-body" id="modalBody"></div>
+        <footer class="modal-foot">
+          <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+          <button class="btn ghost" id="btnLegoLookup" type="button">Fetch LEGO retail</button>
+          <button class="btn secondary" id="btnLookup" type="button">Lookup BrickLink</button>
+          <button class="btn primary" id="btnSave" type="button">Save</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="moveModal" class="modal">
+      <form method="dialog" id="moveForm">
+        <header class="modal-head">
+          <h2>Move to Owned</h2>
+          <button class="icon-btn" value="cancel" type="submit" aria-label="Close">×</button>
+        </header>
+        <div class="modal-body" id="moveBody"></div>
+        <footer class="modal-foot">
+          <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+          <button class="btn primary" id="btnConfirmMove" type="button">Move to Owned</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="ioModal" class="modal">
+      <form method="dialog">
+        <header class="modal-head">
+          <h2 id="ioTitle">Export</h2>
+          <button class="icon-btn" value="cancel" type="submit" aria-label="Close">×</button>
+        </header>
+        <div class="modal-body" id="ioBody"></div>
+        <footer class="modal-foot">
+          <button class="btn ghost" value="cancel" type="submit">Close</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="/js/app.js" type="module"></script>
+  </body>
+</html>

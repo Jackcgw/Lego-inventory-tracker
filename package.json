@@ -1,0 +1,21 @@
+{
+  "name": "lego-inventory-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LEGO Inventory & BrickLink Price Tracker for Jack Grant-Walls (CAD, Canada)",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "build": "node --check server/index.js && node --check server/db.js && node --check server/adapter.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
+  }
+}
